@@ -19,7 +19,7 @@ namespace TranslateBot.Infrastructure
 
         private static readonly HttpClient _instance = new(_handler, disposeHandler: false)
         {
-            Timeout = TimeSpan.FromSeconds(15)
+            Timeout = TimeSpan.FromSeconds(12)
         };
 
         public static HttpClient Instance => _instance;

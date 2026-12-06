@@ -318,9 +318,12 @@ namespace TranslateBot.Translation
                         job.LatencyMs = transResult.LatencyMs > 0 ? transResult.LatencyMs : sw.Elapsed.TotalMilliseconds;
                         job.ProviderName = transResult.ProviderName;
 
+                        string errorDetail = !string.IsNullOrWhiteSpace(transResult.ErrorMessage)
+                            ? transResult.ErrorMessage
+                            : "Kiểm tra mạng hoặc API Key";
                         string finalResult = isSuccess 
                             ? translatedText 
-                            : $"[Chưa dịch được — Kiểm tra mạng hoặc API Key]\n{job.RawText}";
+                            : $"[Chưa dịch được — {errorDetail}]\n{job.RawText}";
 
                         if (isSuccess)
                         {

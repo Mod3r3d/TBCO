@@ -155,10 +155,11 @@ namespace TranslateBot.Tests
                 var manager = new GameProfileManager(tempDir);
                 manager.LoadAllProfiles();
 
-                Assert.AreEqual(4, manager.Profiles.Count);
+                Assert.AreEqual(5, manager.Profiles.Count);
                 Assert.IsTrue(File.Exists(Path.Combine(tempDir, "fgo-jp.json")));
                 Assert.IsTrue(File.Exists(Path.Combine(tempDir, "fgo-na.json")));
                 Assert.IsTrue(File.Exists(Path.Combine(tempDir, "blue-archive.json")));
+                Assert.IsTrue(File.Exists(Path.Combine(tempDir, "punishing-gray-raven.json")));
                 Assert.IsTrue(File.Exists(Path.Combine(tempDir, "vn-generic.json")));
 
                 var fgo = manager.GetProfile("fgo-jp");

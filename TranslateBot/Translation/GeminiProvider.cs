@@ -246,7 +246,9 @@ namespace TranslateBot.Translation
             };
 
             string json = Newtonsoft.Json.JsonConvert.SerializeObject(payload);
-            int maxRetries = 2;
+            // Khi TranslationRouter quản lý xoay vòng key & fallback (ThrowOnApiError=true), chỉ retry nhanh 1 lần với lỗi 5xx,
+            // không retry lặp lại khi timeout/lỗi mạng để tránh treo 30-45 giây trên 1 key.
+            int maxRetries = ThrowOnApiError ? 1 : 2;
 
             for (int attempt = 1; attempt <= maxRetries + 1; attempt++)
             {
@@ -280,7 +282,7 @@ namespace TranslateBot.Translation
                         bool isTransient = statusCode == 500 || statusCode == 503 || statusCode == 504;
                         if (isTransient && attempt <= maxRetries)
                         {
-                            int delayMs = attempt * 800; // 800ms -> 1600ms
+                            int delayMs = ThrowOnApiError ? 350 : attempt * 800;
                             AppLogger.Warn($"[GEMINI RETRY] HTTP {statusCode}. Đang thử lại lần {attempt}/{maxRetries} sau {delayMs}ms...");
                             await Task.Delay(delayMs);
                             continue;
@@ -382,17 +384,31 @@ namespace TranslateBot.Translation
                     }
                     return await FallbackTranslateAsync(text, context, "Empty Candidates");
                 }
-                catch (HttpRequestException ex) when (attempt <= maxRetries)
+                catch (HttpRequestException ex) when (!ThrowOnApiError && attempt <= maxRetries)
                 {
                     int delayMs = attempt * 800;
                     AppLogger.Warn($"[GEMINI RETRY] Lỗi mạng: {ex.Message}. Thử lại lần {attempt}/{maxRetries} sau {delayMs}ms...");
                     await Task.Delay(delayMs);
                 }
-                catch (TaskCanceledException) when (attempt <= maxRetries)
+                catch (TaskCanceledException) when (!ThrowOnApiError && attempt <= maxRetries)
                 {
                     int delayMs = attempt * 800;
                     AppLogger.Warn($"[GEMINI RETRY] Timeout khi gọi API. Thử lại lần {attempt}/{maxRetries} sau {delayMs}ms...");
                     await Task.Delay(delayMs);
+                }
+                catch (HttpRequestException ex)
+                {
+                    if (ThrowOnApiError)
+                        throw new GeminiApiException(0, $"Lỗi kết nối mạng: {ex.Message}");
+                    AppLogger.Error($"[LỖI GEMINI] {ex.Message}");
+                    return await FallbackTranslateAsync(text, context, $"NetworkError: {ex.Message}");
+                }
+                catch (TaskCanceledException)
+                {
+                    if (ThrowOnApiError)
+                        throw new GeminiApiException(504, "Timeout khi gọi Gemini API (mạng chậm)");
+                    AppLogger.Error("[LỖI GEMINI] Timeout khi gọi Gemini API.");
+                    return await FallbackTranslateAsync(text, context, "Timeout");
                 }
                 catch (Exception ex)
                 {

@@ -7,6 +7,17 @@ và dự án tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ---
 
+## [3.1.2] - 2026-12-06
+
+### Added
+- **Profile tối ưu cho Punishing: Gray Raven (PGR)**: Thêm `profiles/punishing-gray-raven.json` và `CreatePunishingGrayRavenProfile()` trong `GameProfileManager` với `StabilityPreset = Fast`, `PreprocessPreset = VnDialogue` / `WhiteTextOnDark`, bộ Glossary PGR (`Commandant`, `Construct`, `Punishing Virus`, `Babylonia`, `Ascendant`, `M.I.N.D.`, `Frame`, `Red Tide`...) và hồ sơ nhân vật chính.
+
+### Fixed
+- **Giảm độ trễ & tránh treo khi timeout**: Giảm `SharedHttpClient` timeout xuống `12s`; khi `ThrowOnApiError = true`, `GeminiProvider` không retry lặp lại nhiều lần khi timeout/lỗi mạng để `TranslationRouter` xoay key hoặc fallback ngay lập tức.
+- **Thông báo lỗi chi tiết hơn**: `TranslationRouter` và `TranslationWorker` hiển thị đúng nguyên nhân thực tế (`Hết quota / Rate limit`, `API Key không hợp lệ`, `Timeout`...) khi toàn bộ provider thất bại.
+
+---
+
 ## [3.1.1] - 2026-12-06
 
 ### Improved

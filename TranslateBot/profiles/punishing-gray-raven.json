@@ -1,0 +1,179 @@
+{
+  "id": "punishing-gray-raven",
+  "name": "Punishing: Gray Raven (PGR)",
+  "gameName": "Punishing: Gray Raven",
+  "processMatch": "PGR|Punishing|GrayRaven|Kuro",
+  "titleMatch": "Punishing: Gray Raven|Punishing",
+  "sourceLanguage": "en",
+  "targetLanguage": "vi",
+  "stabilityPreset": "Fast",
+  "preprocessPreset": "VnDialogue",
+  "preferredOcrEngine": "WindowsOCR",
+  "ocrAreas": [
+    {
+      "id": "pgr-dialogue",
+      "name": "Hộp thoại chính (PGR)",
+      "type": "Dialogue",
+      "regionX": 180,
+      "regionY": 810,
+      "regionWidth": 1560,
+      "regionHeight": 200,
+      "enabled": true,
+      "preset": "VnDialogue"
+    },
+    {
+      "id": "pgr-speaker",
+      "name": "Tên nhân vật (PGR)",
+      "type": "Speaker",
+      "regionX": 180,
+      "regionY": 755,
+      "regionWidth": 420,
+      "regionHeight": 55,
+      "enabled": true,
+      "preset": "WhiteTextOnDark"
+    }
+  ],
+  "exclusionAreas": [
+    {
+      "id": "pgr-ui-controls",
+      "name": "Nút Auto / Skip / Log",
+      "regionX": 1580,
+      "regionY": 15,
+      "regionWidth": 320,
+      "regionHeight": 70,
+      "enabled": true
+    }
+  ],
+  "characters": [
+    {
+      "name": "Commandant",
+      "aliases": [ "Chỉ huy", "Player", "Gray Raven Commandant" ],
+      "speakingStyle": "Quyết đoán, điềm tĩnh, luôn đặt sự an toàn của đồng đội lên hàng đầu.",
+      "preferredPronouns": "ta / cậu",
+      "addressingRules": "Gọi các Construct bằng tên. Giữ xưng hô 'ta - cậu' nhất quán."
+    },
+    {
+      "name": "Lucia",
+      "aliases": [ "Lotus", "Dawn", "Plume", "Crimson Abyss", "Pyroath" ],
+      "speakingStyle": "Điềm tĩnh, chân thành, tận tụy và luôn bảo vệ Commandant.",
+      "preferredPronouns": "tôi / Commandant",
+      "addressingRules": "Gọi người chơi là 'Commandant', xưng 'tôi' (không dùng 'tớ' hay 'bạn')."
+    },
+    {
+      "name": "Liv",
+      "aliases": [ "Eclipse", "Lux", "Luminance", "Empyrea" ],
+      "speakingStyle": "Dịu dàng, ân cần, chu đáo nhưng kiên cường.",
+      "preferredPronouns": "em / Commandant",
+      "addressingRules": "Gọi người chơi là 'Commandant', xưng 'em'."
+    },
+    {
+      "name": "Lee",
+      "aliases": [ "Palefire", "Entropy", "Hyperreal" ],
+      "speakingStyle": "Lý trí, thẳng thắn, sắc bén, hay cằn nhằn nhưng rất đáng tin cậy.",
+      "preferredPronouns": "tôi / Commandant",
+      "addressingRules": "Gọi người chơi là 'Commandant', xưng 'tôi'. Với đồng đội dùng 'ta - cậu'."
+    },
+    {
+      "name": "Alpha",
+      "aliases": [ "Lucia (Alpha)", "Crimson Weave" ],
+      "speakingStyle": "Lạnh lùng, kiêu hãnh, dứt khoát, mang khí chất chiến binh cô độc.",
+      "preferredPronouns": "ta / ngươi",
+      "addressingRules": "Xưng 'ta', gọi đối phương là 'ngươi' hoặc 'cậu' tùy mức độ đối đầu."
+    },
+    {
+      "name": "Luna",
+      "aliases": [ "Laurel", "Oblivion" ],
+      "speakingStyle": "Bí ẩn, trầm tĩnh nhưng ẩn chứa nỗi cô đơn và quyết tâm.",
+      "preferredPronouns": "ta / cậu"
+    },
+    {
+      "name": "Chrome",
+      "aliases": [ "Arclight", "Glory" ],
+      "speakingStyle": "Lịch thiệp, chuẩn mực, phong thái đội trưởng đáng tin cậy.",
+      "preferredPronouns": "tôi / Commandant",
+      "addressingRules": "Gọi người chơi là 'Commandant', xưng 'tôi'."
+    },
+    {
+      "name": "Vera",
+      "aliases": [ "Rozen", "Garnet", "Geiravor" ],
+      "speakingStyle": "Sắc sảo, khiêu khích, đôi chút tàn nhẫn nhưng quan tâm theo cách riêng.",
+      "preferredPronouns": "ta / cậu",
+      "addressingRules": "Có thể gọi là 'Commandant' kèm giọng điệu nửa đùa nửa thật."
+    },
+    {
+      "name": "Bianca",
+      "aliases": [ "Zero", "Veritas", "Stigmata" ],
+      "speakingStyle": "Trang trọng, nghiêm khắc, chuẩn mực như nữ tu/hiệp sĩ.",
+      "preferredPronouns": "tôi / Commandant",
+      "addressingRules": "Gọi người chơi là 'Commandant', xưng 'tôi'."
+    },
+    {
+      "name": "Karenina",
+      "aliases": [ "Blast", "Ember", "Scire" ],
+      "speakingStyle": "Nóng nảy, bộc trực, tsundere nhưng tận tâm với kỹ thuật.",
+      "preferredPronouns": "ta / cậu"
+    },
+    {
+      "name": "Kamui",
+      "aliases": [ "Bastion", "Tenebrion" ],
+      "speakingStyle": "Nhiệt huyết, lạc quan, đôi khi hơi ngốc nghếch nhưng nghĩa khí.",
+      "preferredPronouns": "ta / cậu"
+    },
+    {
+      "name": "Nanami",
+      "aliases": [ "Storm", "Pulse", "Starfarer" ],
+      "speakingStyle": "Tinh nghịch, năng động, nói chuyện hồn nhiên và khó đoán.",
+      "preferredPronouns": "ta / cậu"
+    },
+    {
+      "name": "Watanabe",
+      "aliases": [ "Nightblade", "Astral", "Epitaph" ],
+      "speakingStyle": "Trầm ổn, từng trải, phong thái người dẫn dắt Forsaken.",
+      "preferredPronouns": "ta / cậu"
+    },
+    {
+      "name": "Selena",
+      "aliases": [ "Tempest", "Capriccio" ],
+      "speakingStyle": "Nhẹ nhàng, sâu lắng, giàu chất thơ và nghệ thuật.",
+      "preferredPronouns": "tôi / cậu"
+    }
+  ],
+  "glossary": [
+    { "source": "Commandant", "target": "Commandant", "tier": "Game", "level": "Locked" },
+    { "source": "Construct", "target": "Construct", "tier": "Game", "level": "Locked" },
+    { "source": "Constructs", "target": "Construct", "tier": "Game", "level": "Locked" },
+    { "source": "Gray Raven", "target": "Gray Raven", "tier": "Game", "level": "Locked" },
+    { "source": "Punishing Virus", "target": "Virus Trừng Phạt", "tier": "Game", "level": "Locked" },
+    { "source": "Babylonia", "target": "Babylonia", "tier": "Game", "level": "Locked" },
+    { "source": "Ascendant", "target": "Ascendant", "tier": "Game", "level": "Locked" },
+    { "source": "Ascendants", "target": "Ascendant", "tier": "Game", "level": "Locked" },
+    { "source": "Corrupted", "target": "Kẻ Nhiễm Khuẩn", "tier": "Game", "level": "Preferred" },
+    { "source": "M.I.N.D.", "target": "M.I.N.D.", "tier": "Game", "level": "Locked" },
+    { "source": "Inver-Device", "target": "Thiết bị Inver", "tier": "Game", "level": "Preferred" },
+    { "source": "Frame", "target": "Frame", "tier": "Game", "level": "Locked" },
+    { "source": "Task Force", "target": "Đội Đặc Nhiệm", "tier": "Game", "level": "Preferred" },
+    { "source": "Purifying Force", "target": "Lực Lượng Thanh Tẩy", "tier": "Game", "level": "Preferred" },
+    { "source": "Cerberus", "target": "Cerberus", "tier": "Game", "level": "Locked" },
+    { "source": "Strike Hawk", "target": "Strike Hawk", "tier": "Game", "level": "Locked" },
+    { "source": "Forsaken", "target": "Forsaken", "tier": "Game", "level": "Locked" },
+    { "source": "Kowloong", "target": "Kowloong", "tier": "Game", "level": "Locked" },
+    { "source": "Akdilek", "target": "Akdilek", "tier": "Game", "level": "Locked" },
+    { "source": "Hetero-Creature", "target": "Sinh vật Dị biến", "tier": "Game", "level": "Preferred" },
+    { "source": "Red Tide", "target": "Thủy Triều Đỏ", "tier": "Game", "level": "Locked" },
+    { "source": "Ascension-Network", "target": "Mạng Thăng Hoa", "tier": "Game", "level": "Preferred" }
+  ],
+  "scenes": [
+    {
+      "name": "Babylonia Command / Briefing",
+      "description": "Phòng chỉ huy trên Babylonia, họp chiến thuật hoặc trao đổi cùng các Construct.",
+      "speakingStyleContext": "Trang trọng, quân sự, khoa học viễn tưởng, tập trung chiến thuật",
+      "activeCharacters": [ "Commandant", "Lucia", "Liv", "Lee" ]
+    },
+    {
+      "name": "Surface Combat / Ruined City",
+      "description": "Chiến đấu trên mặt đất chống lại Corrupted và Punishing Virus giữa thành phố đổ nát.",
+      "speakingStyleContext": "Khẩn trương, kịch tính, dứt khoát, ngắn gọn",
+      "activeCharacters": [ "Lucia", "Liv", "Lee", "Alpha" ]
+    }
+  ]
+}

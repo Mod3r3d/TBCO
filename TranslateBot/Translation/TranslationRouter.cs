@@ -236,19 +236,37 @@ namespace TranslateBot.Translation
 
                 // Fallback cuối: Google Web Translate
                 string web = await TryTranslateWithFallbackAsync(request.Text, request.Context);
-                return TranslationResult.CreateFallback(web, "Gemini", "GoogleWebTranslate", "Toàn bộ AI Provider không khả dụng", swTotal.Elapsed.TotalMilliseconds);
+                if (!string.IsNullOrWhiteSpace(web))
+                {
+                    return TranslationResult.CreateFallback(web, "Gemini", "GoogleWebTranslate", "Toàn bộ AI Provider không khả dụng", swTotal.Elapsed.TotalMilliseconds);
+                }
+
+                string failDetail = !string.IsNullOrWhiteSpace(_lastGeminiErrorReason)
+                    ? _lastGeminiErrorReason
+                    : "Kiểm tra kết nối mạng hoặc API Key";
+                return TranslationResult.CreateFailure("Gemini", TranslationStatus.ProviderError, failDetail, swTotal.Elapsed.TotalMilliseconds);
             }
         }
+
+        private string? _lastGeminiErrorReason;
 
         public async Task<(string result, ApiCredential? key)> TryTranslateWithGeminiPoolWithKeyAsync(string text, TranslationContext? context)
         {
             var attemptedKeyIds = new HashSet<string>();
             const int maxKeyBudget = 8;
+            _lastGeminiErrorReason = null;
 
             while (attemptedKeyIds.Count < maxKeyBudget)
             {
                 var key = _keyPool.AcquireNextKey("Gemini", attemptedKeyIds);
-                if (key == null) break;
+                if (key == null)
+                {
+                    if (attemptedKeyIds.Count == 0 && string.IsNullOrEmpty(_lastGeminiErrorReason))
+                    {
+                        _lastGeminiErrorReason = "Chưa có Gemini API Key khả dụng (hết quota hoặc chưa nhập key)";
+                    }
+                    break;
+                }
 
                 attemptedKeyIds.Add(key.Id);
 
@@ -261,6 +279,7 @@ namespace TranslateBot.Translation
                 var result = await TryTranslateWithGeminiKeyAsync(key, text, context);
                 if (!string.IsNullOrEmpty(result))
                 {
+                    _lastGeminiErrorReason = null;
                     return (result, key);
                 }
             }
@@ -439,6 +458,7 @@ namespace TranslateBot.Translation
                 if (ex.StatusCode == 429)
                 {
                     int delay = ex.RetryDelaySeconds ?? 60;
+                    _lastGeminiErrorReason = $"Hết quota / Rate limit Gemini (chờ {delay}s)";
                     _keyPool.ReportRateLimit(key, TimeSpan.FromSeconds(delay), "429 Quota Exceeded");
                     Metrics?.RecordTranslationRequest(sw.Elapsed.TotalMilliseconds, false, isRateLimit: true);
                 }
@@ -447,11 +467,13 @@ namespace TranslateBot.Translation
                                                    ex.RawResponse?.Contains("API key not valid") == true ||
                                                    ex.Message?.Contains("API key not valid") == true)))
                 {
+                    _lastGeminiErrorReason = $"API Key [{key.Id}] không hợp lệ (HTTP {ex.StatusCode})";
                     _keyPool.ReportInvalid(key, $"HTTP {ex.StatusCode} Invalid API Key");
                     Metrics?.RecordTranslationRequest(sw.Elapsed.TotalMilliseconds, false);
                 }
                 else
                 {
+                    _lastGeminiErrorReason = ex.Message;
                     _keyPool.ReportTransientError(key, ex.StatusCode, ex.Message ?? "Unknown error");
                     Metrics?.RecordTranslationRequest(sw.Elapsed.TotalMilliseconds, false);
                 }
@@ -460,6 +482,7 @@ namespace TranslateBot.Translation
             catch (Exception ex)
             {
                 sw.Stop();
+                _lastGeminiErrorReason = ex.Message;
                 _healthTracker.ReportFailure("Gemini", ex.Message);
                 _keyPool.ReportTransientError(key, 0, ex.Message ?? "Unknown error");
                 Metrics?.RecordTranslationRequest(sw.Elapsed.TotalMilliseconds, false);

@@ -246,6 +246,7 @@ namespace TranslateBot.GameProfiles
                 CreateFgoJpProfile(),
                 CreateFgoNaProfile(),
                 CreateBlueArchiveProfile(),
+                CreatePunishingGrayRavenProfile(),
                 CreateVisualNovelProfile()
             };
         }
@@ -462,6 +463,141 @@ namespace TranslateBot.GameProfiles
                         Name = "Eden Treaty",
                         Description = "Hiệp ước Eden, xung đột chính trị và trận chiến căng thẳng giữa các học viện.",
                         SpeakingStyleContext = "Kịch tính, căng thẳng, trang trọng"
+                    }
+                }
+            };
+        }
+
+        private static GameProfile CreatePunishingGrayRavenProfile()
+        {
+            return new GameProfile
+            {
+                Id = "punishing-gray-raven",
+                Name = "Punishing: Gray Raven (PGR)",
+                GameName = "Punishing: Gray Raven",
+                ProcessMatch = "PGR|Punishing|GrayRaven|Kuro",
+                TitleMatch = "Punishing: Gray Raven|Punishing",
+                SourceLanguage = "en",
+                TargetLanguage = "vi",
+                StabilityPreset = StabilityPreset.Fast,
+                PreprocessPreset = PreprocessPreset.VnDialogue,
+                PreferredOcrEngine = "WindowsOCR",
+                OcrAreas = new List<OcrArea>
+                {
+                    new()
+                    {
+                        Id = "pgr-dialogue",
+                        Name = "Hộp thoại chính (PGR)",
+                        Type = OcrAreaType.Dialogue,
+                        RegionX = 180,
+                        RegionY = 810,
+                        RegionWidth = 1560,
+                        RegionHeight = 200,
+                        Enabled = true,
+                        Preset = PreprocessPreset.VnDialogue
+                    },
+                    new()
+                    {
+                        Id = "pgr-speaker",
+                        Name = "Tên nhân vật (PGR)",
+                        Type = OcrAreaType.Speaker,
+                        RegionX = 180,
+                        RegionY = 755,
+                        RegionWidth = 420,
+                        RegionHeight = 55,
+                        Enabled = true,
+                        Preset = PreprocessPreset.WhiteTextOnDark
+                    }
+                },
+                ExclusionAreas = new List<ExclusionArea>
+                {
+                    new()
+                    {
+                        Id = "pgr-ui-controls",
+                        Name = "Nút Auto / Skip / Log",
+                        RegionX = 1580,
+                        RegionY = 15,
+                        RegionWidth = 320,
+                        RegionHeight = 70,
+                        Enabled = true
+                    }
+                },
+                Characters = new List<CharacterProfile>
+                {
+                    new()
+                    {
+                        Name = "Commandant",
+                        Aliases = new List<string> { "Chỉ huy", "Player", "Gray Raven Commandant" },
+                        SpeakingStyle = "Quyết đoán, điềm tĩnh, luôn đặt sự an toàn của đồng đội lên hàng đầu.",
+                        PreferredPronouns = "ta / cậu",
+                        AddressingRules = "Gọi các Construct bằng tên. Giữ xưng hô 'ta - cậu' nhất quán."
+                    },
+                    new()
+                    {
+                        Name = "Lucia",
+                        Aliases = new List<string> { "Lotus", "Dawn", "Plume", "Crimson Abyss", "Pyroath" },
+                        SpeakingStyle = "Điềm tĩnh, chân thành, tận tụy và luôn bảo vệ Commandant.",
+                        PreferredPronouns = "tôi / Commandant",
+                        AddressingRules = "Gọi người chơi là 'Commandant', xưng 'tôi' (không dùng 'tớ' hay 'bạn')."
+                    },
+                    new()
+                    {
+                        Name = "Liv",
+                        Aliases = new List<string> { "Eclipse", "Lux", "Luminance", "Empyrea" },
+                        SpeakingStyle = "Dịu dàng, ân cần, chu đáo nhưng kiên cường.",
+                        PreferredPronouns = "em / Commandant",
+                        AddressingRules = "Gọi người chơi là 'Commandant', xưng 'em'."
+                    },
+                    new()
+                    {
+                        Name = "Lee",
+                        Aliases = new List<string> { "Palefire", "Entropy", "Hyperreal" },
+                        SpeakingStyle = "Lý trí, thẳng thắn, sắc bén, hay cằn nhằn nhưng rất đáng tin cậy.",
+                        PreferredPronouns = "tôi / Commandant",
+                        AddressingRules = "Gọi người chơi là 'Commandant', xưng 'tôi'. Với đồng đội dùng 'ta - cậu'."
+                    },
+                    new()
+                    {
+                        Name = "Alpha",
+                        Aliases = new List<string> { "Lucia (Alpha)", "Crimson Weave" },
+                        SpeakingStyle = "Lạnh lùng, kiêu hãnh, dứt khoát, mang khí chất chiến binh cô độc.",
+                        PreferredPronouns = "ta / ngươi"
+                    },
+                    new()
+                    {
+                        Name = "Vera",
+                        Aliases = new List<string> { "Rozen", "Garnet", "Geiravor" },
+                        SpeakingStyle = "Sắc sảo, khiêu khích, đôi chút tàn nhẫn nhưng quan tâm theo cách riêng.",
+                        PreferredPronouns = "ta / cậu"
+                    }
+                },
+                Glossary = new List<GlossaryEntry>
+                {
+                    new() { Source = "Commandant", Target = "Commandant", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "Construct", Target = "Construct", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "Gray Raven", Target = "Gray Raven", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "Punishing Virus", Target = "Virus Trừng Phạt", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "Babylonia", Target = "Babylonia", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "Ascendant", Target = "Ascendant", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "M.I.N.D.", Target = "M.I.N.D.", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "Frame", Target = "Frame", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked },
+                    new() { Source = "Red Tide", Target = "Thủy Triều Đỏ", Tier = GlossaryTier.Game, Level = GlossaryLevel.Locked }
+                },
+                Scenes = new List<SceneProfile>
+                {
+                    new()
+                    {
+                        Name = "Babylonia Command / Briefing",
+                        Description = "Phòng chỉ huy trên Babylonia, họp chiến thuật hoặc trao đổi cùng các Construct.",
+                        SpeakingStyleContext = "Trang trọng, quân sự, khoa học viễn tưởng, tập trung chiến thuật",
+                        ActiveCharacters = new List<string> { "Commandant", "Lucia", "Liv", "Lee" }
+                    },
+                    new()
+                    {
+                        Name = "Surface Combat / Ruined City",
+                        Description = "Chiến đấu trên mặt đất chống lại Corrupted và Punishing Virus giữa thành phố đổ nát.",
+                        SpeakingStyleContext = "Khẩn trương, kịch tính, dứt khoát, ngắn gọn",
+                        ActiveCharacters = new List<string> { "Lucia", "Liv", "Lee", "Alpha" }
                     }
                 }
             };

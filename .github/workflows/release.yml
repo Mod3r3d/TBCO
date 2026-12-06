@@ -38,7 +38,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: release/TBCO-win-x64.zip
-          name: "TBCO ${{ github.ref_name }} - Chuẩn hóa xưng hô 'ta - cậu' & Tối ưu ngữ cảnh dịch"
+          name: "TBCO ${{ github.ref_name }} - Hỗ trợ Punishing: Gray Raven & Tối ưu tốc độ/lỗi API"
           body: |
             ### 🎮 TBCO — Phiên Bản Dựng Sẵn (Đã đóng gói hoàn chỉnh)
             
@@ -46,9 +46,10 @@ jobs:
             > ⚠️ **Lưu ý:** KHÔNG tải file `Source code (zip)` vì đó chỉ là mã nguồn lập trình, không có file chạy `.exe`.
             
             #### ✨ Điểm mới trong bản cập nhật ${{ github.ref_name }}:
-            - **Chuẩn hóa & tối ưu xưng hô mặc định `ta - cậu`:** Thống nhất cặp đại từ xưng hô mặc định là **`ta - cậu`** (`chúng ta - các cậu`) cho toàn bộ AI provider (`GeminiProvider`, `CustomApiTranslationProvider`, `OllamaTranslationProvider`, `FgoContextEngine`).
-            - **Loại bỏ triệt để tình trạng lẫn ngôi xưng:** Cấm tuyệt đối dùng `'tớ'` (`tớ - cậu`) hoặc `'bạn'` (`tôi - bạn`), không tự ý đổi sang `'tôi - cậu'` giữa chừng, và siết chặt đồng nhất với ngữ cảnh hội thoại trước đó (`Previous dialogue context`).
-            - **Đồng bộ hồ sơ nhân vật FGO:** Cập nhật `PreferredPronouns` mặc định của Ritsuka Fujimaru, Da Vinci và Romani sang `ta / cậu` (vẫn giữ nguyên các danh xưng đặc thù như `Senpai - em`, `Master`, `ta - ngươi` cho Gilgamesh).
+            - **Profile tối ưu cho Punishing: Gray Raven (PGR):** Tích hợp sẵn cấu hình `StabilityPreset = Fast`, `PreprocessPreset = VnDialogue` / `WhiteTextOnDark` (bắt chữ tốt trên nền 3D bán trong suốt), bộ Glossary PGR và hồ sơ nhân vật chính.
+            - **Tăng tốc phản hồi khi mạng chậm / lỗi API:** Giảm HTTP timeout xuống `12s` và loại bỏ retry lặp lại khi timeout trên từng key để xoay vòng key/fallback tức thì thay vì bị treo 30-45 giây.
+            - **Hiển thị rõ nguyên nhân lỗi:** Phân biệt rõ lỗi `429 Quota`, `API Key không hợp lệ`, `Timeout` thay vì chỉ báo chung lỗi mạng/API Key.
+            - **Kế thừa từ v3.1.1:** Chuẩn hóa xưng hô mặc định **`ta - cậu`**, cấm `'tớ - cậu'` và `'bạn'`.
 
             #### 📂 Hướng dẫn khởi chạy nhanh:
             1. Tải và giải nén file `TBCO-win-x64.zip`.
