@@ -316,14 +316,14 @@ namespace TranslateBot.GameProfiles
                         Name = "Ritsuka Fujimaru",
                         Aliases = new List<string> { "Master", "Gudao", "Gudako", "藤丸立香" },
                         SpeakingStyle = "Thân thiện, dũng cảm, quyết đoán nhưng gần gũi.",
-                        PreferredPronouns = "tôi / cậu"
+                        PreferredPronouns = "ta / cậu"
                     },
                     new()
                     {
                         Name = "Leonardo da Vinci",
                         Aliases = new List<string> { "Da Vinci", "Da Vinci-chan", "ダ・ヴィンチ" },
                         SpeakingStyle = "Vui tươi, tự tin, thông thái và dí dỏm.",
-                        PreferredPronouns = "tôi / cậu",
+                        PreferredPronouns = "ta / cậu",
                         AddressingRules = "Gọi Master là 'Master-kun'."
                     },
                     new()
@@ -331,7 +331,7 @@ namespace TranslateBot.GameProfiles
                         Name = "Romani Archaman",
                         Aliases = new List<string> { "Roman", "Dr. Roman", "ロマニ" },
                         SpeakingStyle = "Ấm áp, chu đáo, đôi khi nhút nhát và lo lắng.",
-                        PreferredPronouns = "tôi / cậu"
+                        PreferredPronouns = "ta / cậu"
                     },
                     new()
                     {

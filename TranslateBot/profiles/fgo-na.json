@@ -64,7 +64,7 @@
         "Gudako"
       ],
       "speakingStyle": "Thân thiện, dũng cảm, quyết đoán nhưng gần gũi.",
-      "preferredPronouns": "tôi / cậu"
+      "preferredPronouns": "ta / cậu"
     },
     {
       "name": "Leonardo da Vinci",
@@ -73,7 +73,7 @@
         "Da Vinci-chan"
       ],
       "speakingStyle": "Vui tươi, tự tin, thông thái và dí dỏm.",
-      "preferredPronouns": "tôi / cậu",
+      "preferredPronouns": "ta / cậu",
       "addressingRules": "Gọi Master là 'Master-kun'."
     },
     {
@@ -83,7 +83,7 @@
         "Dr. Roman"
       ],
       "speakingStyle": "Ấm áp, chu đáo, đôi khi nhút nhát và lo lắng.",
-      "preferredPronouns": "tôi / cậu"
+      "preferredPronouns": "ta / cậu"
     }
   ],
   "glossary": [

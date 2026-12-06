@@ -7,6 +7,14 @@ và dự án tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ---
 
+## [3.1.1] - 2026-12-06
+
+### Improved
+- **Chuẩn hóa & tối ưu xưng hô `ta - cậu`**: Chuyển quy tắc xưng hô mặc định trong `GeminiProvider`, `CustomApiTranslationProvider`, `OllamaTranslationProvider` và `FgoContextEngine` sang một cặp thống nhất **`ta - cậu`** (`chúng ta - các cậu`), cấm tuyệt đối `'tớ'` (`tớ - cậu`) và `'bạn'` (`tôi - bạn`), đồng thời siết chặt giữ nguyên ngôi xưng theo ngữ cảnh hội thoại trước đó.
+- **Đồng bộ hồ sơ nhân vật FGO**: Cập nhật `PreferredPronouns` mặc định cho Ritsuka Fujimaru, Leonardo da Vinci và Romani Archaman sang `ta / cậu` trong `CharacterProfileManager`, `GameProfileManager`, `profiles/fgo-na.json` và `profiles/fgo-jp.json`.
+
+---
+
 ## [3.1.0] - 2026-11-16
 
 ### Added

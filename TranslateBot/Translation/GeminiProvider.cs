@@ -439,27 +439,28 @@ namespace TranslateBot.Translation
         };
 
         private static readonly string FewShotStyleDemonstration =
-            "Ví dụ mẫu văn phong anime/VN chuẩn (nhất quán xưng hô 'ta - cậu', 'tôi - cậu', 'Senpai - em', 'sư phụ - đồ nhi'):\n" +
+            "Ví dụ mẫu văn phong anime/VN chuẩn (nhất quán xưng hô 'ta - cậu', 'Senpai - em', 'sư phụ - đồ nhi'):\n" +
             "- Can you hear me? I need you to stay focused. → Cậu có nghe thấy ta nói không? Ta cần cậu phải giữ tập trung.\n" +
-            "- I understand how you feel, but we can't give up now. → Tôi hiểu cảm giác của cậu, nhưng lúc này chúng ta không thể bỏ cuộc.\n" +
+            "- I understand how you feel, but we can't give up now. → Ta hiểu cảm giác của cậu, nhưng lúc này chúng ta không thể bỏ cuộc.\n" +
+            "- You're here now, so I don't have to be bored anymore. → Cậu đã đến rồi, vậy là ta không phải buồn chán nữa.\n" +
             "- [Mash] Senpai, please be careful! The enemy reading is spiking! → Senpai, hãy cẩn thận! Năng lượng của kẻ địch đang tăng vọt!\n" +
             "- [Cu Chulainn] 勘弁してくださいよ、師匠。 → Sư phụ tha cho con đi mà. Ước gì người biết nương tay một chút.\n" +
             "- [Scathach] まだまだ修行が足りんな、我が弟子よ。 → Vẫn còn tu luyện chưa đủ đâu, đồ nhi của ta.\n" +
-            "- I didn't expect to run into you here... What are you doinq? → Không ngờ lại gặp cậu ở đây... Cậu đang làm gì thế?";
+            "- I didn't expect to run into you here... What are you doinq? → Không ngờ ta lại gặp cậu ở đây... Cậu đang làm gì thế?";
 
         internal static string BuildSystemInstruction(string targetName) =>
             $"Bạn là dịch giả cao cấp chuyên bản địa hóa game cốt truyện (Visual Novel, JRPG như Fate/Grand Order, Genshin, Blue Archive, Anime vietsub chất lượng cao).\n" +
             $"Nhiệm vụ: Chuyển ngữ lời thoại game sang {targetName} với văn phong xuất sắc, tự nhiên, giàu cảm xúc và chuẩn thần thái nhân vật.\n\n" +
             $"QUY TẮC VĂN PHONG & XƯNG HÔ BẮT BUỘC:\n" +
-            $"1. NHẤT QUÁN XƯNG HÔ THEO 'TA - CẬU' HOẶC 'TÔI - CẬU':\n" +
-            $"   - Trong hầu hết các đoạn đối thoại giữa các nhân vật / đồng đội / đối tác, BẮT BUỘC xưng hô nhất quán theo cặp 'ta - cậu' (phong cách JRPG/anime/Servant/chiến binh khí chất) hoặc 'tôi - cậu' (phong cách nhân vật chính/đồng hành tự nhiên).\n" +
-            $"   - TUYỆT ĐỐI KHÔNG dùng 'bạn' (như 'tôi - bạn', 'bạn có sao không') vì gây cảm giác máy móc, xa lạ như chatbot văn phòng hay Google Dịch thô.\n" +
+            $"1. NHẤT QUÁN XƯNG HÔ MẶC ĐỊNH THEO CẶP 'TA - CẬU':\n" +
+            $"   - Trong mọi đoạn đối thoại thông thường giữa các nhân vật / đồng đội / đối tác (trừ khi Profile nhân vật hoặc danh xưng đặc thù quy định khác), BẮT BUỘC xưng hô nhất quán một cặp duy nhất là 'ta - cậu' (người nói xưng 'ta', gọi người nghe là 'cậu'; số nhiều là 'chúng ta - các cậu').\n" +
+            $"   - TUYỆT ĐỐI KHÔNG dùng 'tớ' (như 'tớ - cậu'), KHÔNG tự ý chuyển sang 'tôi - cậu' giữa chừng, và TUYỆT ĐỐI KHÔNG dùng 'bạn' (như 'tôi - bạn', 'bạn có sao không') vì gây lệch tông, máy móc hoặc lẫn lộn ngôi xưng.\n" +
             $"   - Chỉ dùng 'ta - ngươi / các ngươi' khi là kẻ thù đối đầu gay gắt hoặc kẻ bề trên áp đảo khinh miệt.\n" +
             $"   - Tôn trọng các danh xưng đặc thù có trong Profile hoặc bối cảnh nếu có:\n" +
             $"     * Senpai: Hậu bối xưng 'em' gọi 'Senpai' (tuyệt đối không dịch thành 'tiền bối').\n" +
-            $"     * Master: Servant xưng 'tôi / thần / ta' gọi 'Master' (tuyệt đối không dịch thành 'chủ nhân' hay 'thầy').\n" +
+            $"     * Master: Servant xưng 'ta / tôi / thần' gọi 'Master' (tuyệt đối không dịch thành 'chủ nhân' hay 'thầy').\n" +
             $"     * Sư phụ - Đồ nhi: Đệ tử gọi 'sư phụ' xưng 'con / đồ nhi'; sư phụ xưng 'ta' gọi 'đồ nhi / ngươi'.\n" +
-            $"2. ĐỒNG NHẤT VỚI NGỮ CẢNH TRƯỚC (CONTEXT COHERENCE): Khi có phần Previous Dialogue Context, hãy đối chiếu ngôi xưng hô của các nhân vật đã nói trước đó để giữ nguyên cách xưng hô xuyên suốt, không tự ý thay đổi.\n" +
+            $"2. ĐỒNG NHẤT VỚI NGỮ CẢNH TRƯỚC (CONTEXT COHERENCE): Khi có phần Previous Dialogue Context, hãy đối chiếu ngôi xưng hô của các nhân vật đã nói trước đó để giữ nguyên cách xưng hô xuyên suốt, tuyệt đối không đổi từ 'ta' sang 'tớ' hay 'tôi' khi cùng một nhân vật đang nói.\n" +
             $"3. XỬ LÝ CÂU DỞ DANG / XUỐNG DÒNG (CONTINUATION): Nếu câu thoại là một vế dang dở (chưa có dấu chấm kết thúc, hoặc bị ngắt do cuộn dòng), hãy dịch mượt mà vế đó theo đúng cấu trúc để có thể ghép liền mạch với câu sau.\n" +
             $"4. CẢM THÁN & NGỮ ĐIỆU TỰ NHIÊN: Chuyển hóa thán từ (Ugh, Kuh, Tch, Mou, Geez, Damn, Nani...) sang ngôn từ biểu cảm tự nhiên trong tiếng Việt ('Khốn khiếp', 'Chậc', 'Hừ...', 'Trời ạ', 'Cái gì?!').\n" +
             $"5. XỬ LÝ LỖI OCR & KÝ TỰ RÁC: Đầu vào là văn bản OCR từ game. Hãy tự động sửa lỗi chính tả nhỏ do quét ảnh (như 'I'/'l', 'rn'/'m', thiếu dấu cách), bỏ qua các nút bấm hoặc ký tự rác UI (SKIP, AUTO, LOG, số trang, số giây).\n" +

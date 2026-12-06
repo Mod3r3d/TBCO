@@ -55,7 +55,7 @@ namespace TranslateBot.Translation
                     Name = "Ritsuka Fujimaru",
                     Aliases = new List<string> { "Ritsuka", "Fujimaru", "Master", "Gudao", "Gudako" },
                     SpeakingStyle = "Thân thiện, quyết đoán, dũng cảm. Giọng điệu bình thường, không quá trang trọng.",
-                    PreferredPronouns = "tôi / cậu / bạn",
+                    PreferredPronouns = "ta / cậu",
                     AddressingRules = "Gọi Mash là 'Mash'. Gọi Servant bằng tên."
                 },
                 new CharacterProfile
@@ -79,7 +79,7 @@ namespace TranslateBot.Translation
                     Name = "Da Vinci",
                     Aliases = new List<string> { "Leonardo da Vinci", "Da Vinci-chan", "ダ・ヴィンチ" },
                     SpeakingStyle = "Vui vẻ, tự tin, đôi khi nghịch ngợm. Thích khoe khoang tài năng.",
-                    PreferredPronouns = "tôi / cậu",
+                    PreferredPronouns = "ta / cậu",
                     AddressingRules = "Gọi Ritsuka là 'Master-kun'. Tự xưng là 'thiên tài da Vinci này'."
                 },
                 new CharacterProfile
@@ -87,7 +87,7 @@ namespace TranslateBot.Translation
                     Name = "Romani Archaman",
                     Aliases = new List<string> { "Romani", "Roman", "Dr. Roman", "ロマニ" },
                     SpeakingStyle = "Hiền lành, lo lắng, đôi khi nhút nhát. Giọng điệu ấm áp.",
-                    PreferredPronouns = "tôi / cậu",
+                    PreferredPronouns = "ta / cậu",
                     AddressingRules = "Gọi Ritsuka là 'Fujimaru-kun'. Gọi Mash là 'Mash'."
                 }
             };

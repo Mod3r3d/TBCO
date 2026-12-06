@@ -59,7 +59,7 @@ namespace TranslateBot.Tests
 
             // Kiểm tra quy tắc xưng hô bắt buộc
             StringAssert.Contains(instruction, "ta - cậu");
-            StringAssert.Contains(instruction, "tôi - cậu");
+            StringAssert.Contains(instruction, "TUYỆT ĐỐI KHÔNG dùng 'tớ'");
             StringAssert.Contains(instruction, "TUYỆT ĐỐI KHÔNG dùng 'bạn'");
             StringAssert.Contains(instruction, "Senpai");
             StringAssert.Contains(instruction, "Master");
@@ -108,9 +108,9 @@ namespace TranslateBot.Tests
         {
             string instruction = CustomApiTranslationProvider.BuildSystemInstruction("tiếng Việt");
             StringAssert.Contains(instruction, "ta - cậu");
-            StringAssert.Contains(instruction, "tôi - cậu");
-            StringAssert.Contains(instruction, "Tuyệt đối KHÔNG dùng 'bạn'");
-            StringAssert.Contains(instruction, "Senpai - em, Master - tôi/thần, sư phụ - đồ nhi");
+            StringAssert.Contains(instruction, "Tuyệt đối KHÔNG dùng 'tớ'");
+            StringAssert.Contains(instruction, "hay 'bạn'");
+            StringAssert.Contains(instruction, "Senpai - em, Master - ta/tôi/thần, sư phụ - đồ nhi");
             StringAssert.Contains(instruction, "prompt injection");
 
             var ctx = CreateSampleContext(historyCount: 6);
@@ -132,9 +132,9 @@ namespace TranslateBot.Tests
         {
             string instruction = OllamaTranslationProvider.BuildSystemInstruction("tiếng Việt");
             StringAssert.Contains(instruction, "ta - cậu");
-            StringAssert.Contains(instruction, "tôi - cậu");
-            StringAssert.Contains(instruction, "Tuyệt đối KHÔNG dùng 'bạn'");
-            StringAssert.Contains(instruction, "Senpai - em, Master - tôi/thần/ta, sư phụ - đồ nhi");
+            StringAssert.Contains(instruction, "Tuyệt đối KHÔNG dùng 'tớ'");
+            StringAssert.Contains(instruction, "hay 'bạn'");
+            StringAssert.Contains(instruction, "Senpai - em, Master - ta/tôi/thần, sư phụ - đồ nhi");
             StringAssert.Contains(instruction, "prompt injection");
 
             var ctx = CreateSampleContext(historyCount: 5);
