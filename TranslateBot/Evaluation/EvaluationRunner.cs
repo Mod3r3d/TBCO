@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -46,15 +47,16 @@ namespace TranslateBot.Evaluation
             sb.AppendLine($"| Thông số | Giá trị |");
             sb.AppendLine($"|---|---|");
             sb.AppendLine($"| Tên đợt chạy | **{RunName}** |");
-            sb.AppendLine($"| Thời gian | {Timestamp:yyyy-MM-dd HH:mm:ss} UTC |");
+            var inv = CultureInfo.InvariantCulture;
+            sb.AppendLine($"| Thời gian | {Timestamp.ToString("yyyy-MM-dd HH:mm:ss", inv)} UTC |");
             sb.AppendLine($"| Provider / Model | {ProviderName} / {ModelName} |");
             sb.AppendLine($"| Tổng số mẫu | **{TotalSamples}** |");
-            sb.AppendLine($"| Tỉ lệ Đạt (Pass Rate) | **{PassRate:F1}%** ({PassedCount}/{TotalSamples}) |");
-            sb.AppendLine($"| Điểm chất lượng trung bình | **{AverageScore:F2} / 5.0** |");
-            sb.AppendLine($"| Độ trễ trung bình | {AverageLatencyMs:F0} ms |");
-            sb.AppendLine($"| Tỉ lệ giữ đúng Locked Terms | **{LockedTermsPassRate:F1}%** |");
+            sb.AppendLine($"| Tỉ lệ Đạt (Pass Rate) | **{PassRate.ToString("F1", inv)}%** ({PassedCount}/{TotalSamples}) |");
+            sb.AppendLine($"| Điểm chất lượng trung bình | **{AverageScore.ToString("F2", inv)} / 5.0** |");
+            sb.AppendLine($"| Độ trễ trung bình | {AverageLatencyMs.ToString("F0", inv)} ms |");
+            sb.AppendLine($"| Tỉ lệ giữ đúng Locked Terms | **{LockedTermsPassRate.ToString("F1", inv)}%** |");
             sb.AppendLine($"| Vi phạm từ cấm kỵ (Forbidden) | **{ForbiddenTermsViolations}** lần |");
-            sb.AppendLine($"| Độ nhất quán đại từ xưng hô | **{PronounConsistencyRate:F1}%** |");
+            sb.AppendLine($"| Độ nhất quán đại từ xưng hô | **{PronounConsistencyRate.ToString("F1", inv)}%** |");
             sb.AppendLine();
             sb.AppendLine("---");
             sb.AppendLine();
@@ -69,7 +71,7 @@ namespace TranslateBot.Evaluation
                 string cleanOut = r.OutputText.Replace("\r", " ").Replace("\n", " ").Replace("|", "\\|");
                 string reasons = string.Join("; ", r.FailureReasons.Concat(r.Warnings)).Replace("|", "\\|");
                 if (string.IsNullOrEmpty(reasons)) reasons = "OK";
-                sb.AppendLine($"| `{r.SampleId}` | {r.OverallScore:F1} | {status} | {cleanOut} | {reasons} |");
+                sb.AppendLine($"| `{r.SampleId}` | {r.OverallScore.ToString("F1", inv)} | {status} | {cleanOut} | {reasons} |");
             }
 
             return sb.ToString();
